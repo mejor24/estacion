@@ -1,0 +1,105 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estación Meteorológica</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <div id="login-section" class="login-container">
+    <h2>🔐 Iniciar Sesión</h2>
+    <form id="login-form">
+      <input type="text" id="usuario" placeholder="Usuario" required />
+      <input type="password" id="contrasena" placeholder="Contraseña" required />
+      <button type="submit">Ingresar</button>
+    </form>
+    <p id="login-error" class="error"></p>
+  </div>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div id="app" class="app-container hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>☁️ Estación</h2>
+      <ul>
+        <li data-section="dashboard" class="active">📊 Dashboard</li>
+        <li data-section="visualizacion">📅 Visualización de Datos</li>
+        <li data-section="exportacion">📤 Exportación</li>
+        <li id="logout-btn">🚪 Cerrar Sesión</li>
+      </ul>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+
+      <!-- Filtros -->
+      <section class="filters">
+        <label>Desde: <input type="date" id="filtro-desde"></label>
+        <label>Hasta: <input type="date" id="filtro-hasta"></label>
+        <label>Hora Inicio: <input type="time" id="filtro-hora-inicio"></label>
+        <label>Hora Fin: <input type="time" id="filtro-hora-fin"></label>
+        <label>Variable:
+          <select id="filtro-variable">
+            <option value="">Todas</option>
+            <option value="temp">Temperatura</option>
+            <option value="humedad">Humedad</option>
+            <option value="presion">Presión</option>
+            <option value="luz">Luz</option>
+            <option value="dirvavg">Dirección Viento Promedio</option>
+            <option value="velvavg">Velocidad Viento Promedio</option>
+            <option value="lluviaac">Lluvia Acumulada</option>
+            <option value="tempheat">Sensación Térmica</option>
+          </select>
+        </label>
+        <button id="btn-filtrar">🔎 Filtrar</button>
+      </section>
+
+      <!-- Dashboard -->
+      <section id="dashboard" class="section visible">
+        <canvas id="grafico"></canvas>
+      </section>
+
+      <!-- Visualización -->
+      <section id="visualizacion" class="section">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Temperatura</th>
+              <th>Humedad</th>
+              <th>Presión</th>
+              <th>Luz</th>
+              <th>Viento (prom)</th>
+              <th>Lluvia</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-datos"></tbody>
+        </table>
+        <div class="paginacion">
+          <button id="btn-prev">⬅️ Anterior</button>
+          <span id="pagina-actual">1</span>
+          <button id="btn-next">➡️ Siguiente</button>
+        </div>
+      </section>
+
+      <!-- Exportación -->
+      <section id="exportacion" class="section">
+        <button id="btn-exportar">📤 Exportar a CSV</button>
+        <p id="mensaje-exportacion"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./src/main.js"></script>
+</body>
+</html>
+
+
+

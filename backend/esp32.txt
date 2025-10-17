@@ -1,0 +1,25 @@
+#include <HTTPClient.h>
+
+// En tu función recibirDatosSerial()
+HTTPClient http;
+http.begin("http://192.168.X.X:3000/api/datos");  // IP de tu servidor
+http.addHeader("Content-Type", "application/json");
+
+String payload = "{";
+payload += "\"temp\":" + String(temp, 3) + ",";
+payload += "\"humedad\":" + String(humedad, 3) + ",";
+payload += "\"presion\":" + String(presion, 3) + ",";
+payload += "\"luz\":" + String(luz, 3) + ",";
+payload += "\"dirVMin\":" + String(dirVMin, 3) + ",";
+payload += "\"dirVMax\":" + String(dirVMax, 3) + ",";
+payload += "\"dirVAvg\":" + String(dirVAvg, 3) + ",";
+payload += "\"velVMin\":" + String(velVMin, 3) + ",";
+payload += "\"velVMax\":" + String(velVMax, 3) + ",";
+payload += "\"velVAvg\":" + String(velVAvg, 3) + ",";
+payload += "\"lluviaAc\":" + String(lluviaAc, 3) + ",";
+payload += "\"lluviaInt\":" + String(lluviaInt, 3) + ",";
+payload += "\"tempHeat\":" + String(tempHeat, 3);
+payload += "}";
+
+int httpResponseCode = http.POST(payload);
+http.end();

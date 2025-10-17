@@ -1,0 +1,9 @@
+node index.js
+npm init -y
+npm install express cors body-parser bcrypt pg
+npx create-react-app nombre-app (para React)
+npm create vite@latest (para Vite)
+npx create-next-app (para Next.js)
+npm install serialport
+npm install express body-parser cors helmet axios pg
+npm install json2csv
