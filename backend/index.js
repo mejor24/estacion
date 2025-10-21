@@ -90,9 +90,9 @@ const INTERVALO_MS = 2000; // 2 segundos entre lecturas
 // Variables esperadas desde el ESP32
 const VARIABLES = [
   'temp', 'humedad', 'presion', 'luz',
-  'dirvmin', 'dirvmax', 'dirvavg',
-  'velvmin', 'velvmax', 'velvavg',
-  'lluviaac', 'lluviain', 'tempheat'
+  'dirVMin', 'dirVMax', 'dirVAvg',
+  'velVMin', 'velVMax', 'velVAvg',
+  'lluviaAc', 'lluviaInt', 'tempHeat'
 ];
 
 // =======================
@@ -202,7 +202,7 @@ app.post('/api/login', async (req, res) => {
 // =======================
 async function leerYGuardarDatos() {
   try {
-    const response = await axios.get(ESP32_URL, { timeout: 1500 });
+    const response = await axios.get(ESP32_URL, { timeout: 2000 });
 
     if (response.status === 200 && response.data) {
       const data = response.data;

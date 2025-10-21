@@ -17,4 +17,4 @@ async function crearUsuario(usuario, contrasena) {
 }
 
 // 📌 Cambia estos valores por los que quieras registrar
-crearUsuario('admin', '123456');
+crearUsuario('jhon', '@h020');
