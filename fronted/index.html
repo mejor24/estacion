@@ -9,7 +9,6 @@
 </head>
 <body>
 
-
   <!-- ================= LOGIN ================= -->
   <div id="login-section" class="login-container">
     <h2>🔐 Iniciar Sesión</h2>
@@ -21,53 +20,113 @@
     <p id="login-error" class="error"></p>
   </div>
 
-
   <!-- ================= DASHBOARD ================= -->
   <div id="app" class="app-container hidden">
     <!-- Sidebar -->
     <aside class="sidebar">
       <h2>☁️ Estación</h2>
       <ul>
-        <li data-section="dashboard" class="active">📊 Dashboard</li>
+        <li data-section="tiempo-real" class="active">🌡️ Tiempo Real</li>
+        <li data-section="dashboard">📊 Dashboard</li>
         <li data-section="visualizacion">📅 Visualización de Datos</li>
         <li data-section="exportacion">📤 Exportación</li>
         <li id="logout-btn">🚪 Cerrar Sesión</li>
       </ul>
     </aside>
 
-
     <!-- Contenido principal -->
     <main class="main-content">
 
-
       <!-- Filtros -->
       <section class="filters">
-        <label>Desde: <input type="date" id="filtro-desde"></label>
-        <label>Hasta: <input type="date" id="filtro-hasta"></label>
-        <label>Hora Inicio: <input type="time" id="filtro-hora-inicio"></label>
-        <label>Hora Fin: <input type="time" id="filtro-hora-fin"></label>
-        <label>Variable:
-          <select id="filtro-variable">
-            <option value="">Todas</option>
-            <option value="temp">Temperatura</option>
-            <option value="humedad">Humedad</option>
-            <option value="presion">Presión</option>
-            <option value="luz">Luz</option>
-            <option value="dirvavg">Dirección Viento Promedio</option>
-            <option value="velvavg">Velocidad Viento Promedio</option>
-            <option value="lluviaac">Lluvia Acumulada</option>
-            <option value="tempheat">Sensación Térmica</option>
+        <div class="filter-group">
+         <label>Orden:
+          <select id="orden">
+           <option value="asc">Ascendente (inicio → fin)</option>
+           <option value="desc" selected>Descendente (fin → inicio)</option>
           </select>
-        </label>
+         </label>
+        </div>
+        <div class="filter-group">
+          <label>Desde: <input type="datetime-local" id="filtro-desde"></label>
+          <label>Hasta: <input type="datetime-local" id="filtro-hasta"></label>
+        </div>
+        <div class="filter-group">
+  <label>Variables:</label>
+  <div class="dropdown">
+    <button class="dropdown-toggle" id="dropdown-btn">Seleccionar Variables ⬇️</button>
+    <div class="dropdown-menu" id="dropdown-menu">
+      <label><input type="checkbox" value="*" checked> Todas</label>
+      <label><input type="checkbox" value="temp"> Temperatura</label>
+      <label><input type="checkbox" value="humedad"> Humedad</label>
+      <label><input type="checkbox" value="presion"> Presión</label>
+      <label><input type="checkbox" value="luz"> Luz</label>
+      <label><input type="checkbox" value="dirvmin"> Dir. Viento Min</label>
+      <label><input type="checkbox" value="dirvmax"> Dir. Viento Max</label>
+      <label><input type="checkbox" value="dirvavg"> Dir. Viento Promedio</label>
+      <label><input type="checkbox" value="velvmin"> Vel. Viento Min</label>
+      <label><input type="checkbox" value="velvmax"> Vel. Viento Max</label>
+      <label><input type="checkbox" value="velvavg"> Vel. Viento Promedio</label>
+      <label><input type="checkbox" value="lluviaac"> Lluvia Acum.</label>
+      <label><input type="checkbox" value="lluviain"> Lluvia Int.</label>
+      <label><input type="checkbox" value="tempheat"> Sensación Térmica</label>
+    </div>
+  </div>
+</div>
         <button id="btn-filtrar">🔎 Filtrar</button>
       </section>
 
-
-      <!-- Dashboard -->
-      <section id="dashboard" class="section visible">
-        <canvas id="grafico"></canvas>
+      <!-- Tiempo Real -->
+      <section id="tiempo-real" class="section visible">
+        <h2>🌡️ Datos en Tiempo Real</h2>
+        <div class="realtime-grid">
+          <div class="metric-card" id="temp-card">
+            <div class="metric-icon">🌡️</div>
+            <div class="metric-value" id="temp-value">--°C</div>
+            <div class="metric-label">Temperatura</div>
+            <canvas id="temp-chart"></canvas>
+          </div>
+          <div class="metric-card" id="humedad-card">
+            <div class="metric-icon">💧</div>
+            <div class="metric-value" id="humedad-value">--%</div>
+            <div class="metric-label">Humedad</div>
+            <canvas id="humedad-chart"></canvas>
+          </div>
+          <div class="metric-card" id="presion-card">
+            <div class="metric-icon">📊</div>
+            <div class="metric-value" id="presion-value">-- hPa</div>
+            <div class="metric-label">Presión</div>
+            <canvas id="presion-chart"></canvas>
+          </div>
+          <div class="metric-card" id="luz-card">
+            <div class="metric-icon">☀️</div>
+            <div class="metric-value" id="luz-value">-- lux</div>
+            <div class="metric-label">Luz</div>
+            <canvas id="luz-chart"></canvas>
+          </div>
+          <div class="metric-card" id="viento-card">
+            <div class="metric-icon">💨</div>
+            <div class="metric-value" id="viento-value">-- m/s</div>
+            <div class="metric-label">Viento</div>
+            <canvas id="viento-chart"></canvas>
+          </div>
+          <div class="metric-card" id="lluvia-card">
+            <div class="metric-icon">🌧️</div>
+            <div class="metric-value" id="lluvia-value">-- mm</div>
+            <div class="metric-label">Lluvia</div>
+            <canvas id="lluvia-chart"></canvas>
+          </div>
+        </div>
+        <div class="last-update">
+          <span id="last-update-time">Última actualización: --</span>
+          <button id="btn-refresh-realtime">🔄 Actualizar</button>
+        </div>
       </section>
 
+      <!-- Dashboard -->
+      <section id="dashboard" class="section">
+        <canvas id="grafico"></canvas>
+      </section>
 
       <!-- Visualización -->
       <section id="visualizacion" class="section">
@@ -80,8 +139,12 @@
                 <th>Humedad</th>
                 <th>Presión</th>
                 <th>Luz</th>
-                <th>Dir. Viento</th>
-                <th>Vel. Viento</th>
+                <th>Dir. Viento min</th>
+                <th>Dir. Viento max</th>
+                <th>Dir. Viento prom</th>
+                <th>Vel. Viento min</th>
+                <th>Vel. Viento max</th>
+                <th>Vel. Viento prom</th>
                 <th>Lluvia Acum.</th>
                 <th>Lluvia Int.</th>
                 <th>Sensación Térmica</th>
@@ -97,7 +160,6 @@
         </div>
       </section>
 
-
       <!-- Exportación -->
       <section id="exportacion" class="section">
         <button id="btn-exportar">📤 Exportar a CSV</button>
@@ -105,10 +167,8 @@
         <p id="mensaje-exportacion"></p>
       </section>
 
-
     </main>
   </div>
-
 
   <script src="./src/main.js"></script>
 </body>
